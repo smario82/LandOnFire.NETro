@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "netro:block/waste_bottom",
+    "side": "netro:block/waste_side",
+    "top": "netro:block/waste_top"
+  }
+}

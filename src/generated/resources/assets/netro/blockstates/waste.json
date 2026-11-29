@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "netro:block/waste"
+    },
+    "lit=true": {
+      "model": "netro:block/waste"
+    }
+  }
+}

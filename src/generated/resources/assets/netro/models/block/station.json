@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "netro:block/station_front",
+    "side": "netro:block/station_side",
+    "top": "netro:block/station_top"
+  }
+}

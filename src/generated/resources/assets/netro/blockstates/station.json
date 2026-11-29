@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "netro:block/station",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "netro:block/station"
+    },
+    "facing=south": {
+      "model": "netro:block/station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "netro:block/station",
+      "y": 270
+    }
+  }
+}

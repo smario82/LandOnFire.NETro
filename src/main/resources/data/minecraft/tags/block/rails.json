@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "netro:copper_powered_rail",
+    "netro:emerald_powered_rail",
+    "netro:diamond_powered_rail",
+    "netro:netherite_powered_rail",
+    "netro:self_copper_powered_rail",
+    "netro:self_emerald_powered_rail",
+    "netro:self_diamond_powered_rail",
+    "netro:self_netherite_powered_rail"
+  ]
+}

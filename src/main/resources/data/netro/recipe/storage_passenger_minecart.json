@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:minecart",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "netro:storage_passenger_minecart",
+    "count": 1
+  }
+}
