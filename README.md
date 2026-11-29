@@ -17,7 +17,7 @@ It is possible to change minecart speeds either in-game or via the configuration
 
 below are the crafting recipes
 
-<img src="Copper_power_rail.png" width="700" />
+<img src="crafting_img/Copper_power_rail.png" width="700" />
 
 <img src="Emerald_power_rail.png" width="700" />
 
