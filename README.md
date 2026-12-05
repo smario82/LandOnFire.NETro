@@ -17,21 +17,21 @@ It is possible to change minecart speeds either in-game or via the configuration
 
 below are the crafting recipes
 
-<img src="crafting_img/Copper_power_rail.png" width="700" />
+<img src="crafting_img/Copper_power_rails.png" width="700" />
 
-<img src="crafting_img/Emerald_power_rail.png" width="700" />
+<img src="crafting_img/Emerald_power_rails.png" width="700" />
 
-<img src="crafting_img/Diamond_power_rail.png" width="700" />
+<img src="crafting_img/Diamond_power_rails.png" width="700" />
 
-<img src="crafting_img/Netherite_power_rail.png" width="700" />
+<img src="crafting_img/Netherite_power_rails.png" width="700" />
 
-<img src="crafting_img/Copper_self_power_rail.png" width="700" />
+<img src="crafting_img/Copper_self_power_rails.png" width="700" />
 
-<img src="crafting_img/Emerald_self_power_rail.png" width="700" />
+<img src="crafting_img/Emerald_self_power_rails.png" width="700" />
 
-<img src="crafting_img/Diamond_self_power_rail.png" width="700" />
+<img src="crafting_img/Diamond_self_power_rails.png" width="700" />
 
-<img src="crafting_img/Netherite_self_power_rail.png" width="700" />
+<img src="crafting_img/Netherite_self_power_rails.png" width="700" />
 
 <img src="crafting_img/NETrocart.png" width="700" />
 
