@@ -38,3 +38,12 @@ below are the crafting recipes
 <img src="crafting_img/station.png" width="700" />
 
 <img src="crafting_img/waste_bin.png" width="700" />
+
+## Station: registered stations
+
+The **Station** block now works with a shared, server-wide station database (`netro_stations.json`, stored in the world folder):
+
+- **On placement** the Station asks for the address it represents (the 5 coloured items) and a public name, visible to every player.
+- **Next interactions** open a GUI with three tabs: *Stations* (pick from the list of registered stations; each player can set a personal nickname), *Manual* (build an address by hand, as before) and *This station* (rename it and change its own address, owner/operators only).
+- The block remembers the **last choice** of each player and pre-selects it when the GUI opens.
+- Breaking a Station removes it from the database. Stations placed before this update ask to be registered the first time they are used.

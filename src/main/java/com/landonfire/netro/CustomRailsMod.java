@@ -30,6 +30,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.landonfire.netro.block.entity.StationBlockEntity;
 import com.landonfire.netro.block.entity.WasteBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.function.Supplier;
@@ -120,6 +121,13 @@ public class CustomRailsMod {
                     () -> new BlockEntityType<>(WasteBlockEntity::new, WASTE_BLOCK.get())
             );
 
+    // Block entity della Station: tiene solo l'UUID, i dati veri stanno in StationRegistry (netro_stations.json)
+    public static final Supplier<BlockEntityType<StationBlockEntity>> STATION_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register(
+                    "station_be",
+                    () -> new BlockEntityType<>(StationBlockEntity::new, STATION_BLOCK.get())
+            );
+
 
     public CustomRailsMod(IEventBus modEventBus) {
         ModConfig.load();
@@ -136,6 +144,7 @@ public class CustomRailsMod {
         modEventBus.addListener(this::registerScreens);
 
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(com.landonfire.netro.network.StationNetwork::registerPayloads);
     }
 
 

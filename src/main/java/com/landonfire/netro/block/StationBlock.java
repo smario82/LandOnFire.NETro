@@ -1,22 +1,33 @@
 package com.landonfire.netro.block;
 
+import com.landonfire.netro.block.entity.StationBlockEntity;
 import com.landonfire.netro.menu.StationMenu;
+import com.landonfire.netro.station.StationRegistry;
+import com.landonfire.netro.station.StationSnapshot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
-public class StationBlock extends Block {
+import java.util.UUID;
+
+public class StationBlock extends Block implements EntityBlock {
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -35,16 +46,50 @@ public class StationBlock extends Block {
         return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new StationBlockEntity(pos, state);
+    }
+
+    /** Al piazzamento: nuova stazione con un nuovo id e GUI di registrazione (indirizzo + nome) per chi l'ha piazzata. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide() && placer instanceof ServerPlayer player
+                && level.getBlockEntity(pos) instanceof StationBlockEntity be) {
+            be.regenerateId();
+            openMenu(player, pos, be.getStationId());
+        }
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide()) {
-            player.openMenu(new SimpleMenuProvider(
-                    (containerId, playerInventory, p) -> new StationMenu(containerId, playerInventory, pos),
-                    Component.translatable("block.netro.station")
-            ), pos);
+        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof StationBlockEntity be) {
+            // Se la stazione non è ancora registrata (anche una vecchia Station già presente nel mondo)
+            // si apre la GUI di registrazione, altrimenti quella di utilizzo.
+            openMenu(serverPlayer, pos, be.getStationId());
         }
         return InteractionResult.SUCCESS;
     }
+
+    private static void openMenu(ServerPlayer player, BlockPos pos, UUID stationId) {
+        StationRegistry.ensureDimension(stationId, player.level());
+        boolean setup = !StationRegistry.isRegistered(stationId);
+        StationSnapshot snapshot = StationRegistry.buildSnapshot(player, stationId, setup);
+        // L'elenco delle stazioni NON viaggia qui (limite di 32 KB): lo chiede la schermata appena si apre.
+        StationSnapshot header = snapshot.header();
+        Component title = Component.translatable(setup ? "gui.netro.station.title.setup" : "block.netro.station");
+        player.openMenu(new SimpleMenuProvider(
+                (containerId, playerInventory, p) -> new StationMenu(containerId, playerInventory, pos, header),
+                title
+        ), buf -> {
+            buf.writeBlockPos(pos);
+            header.write(buf);
+        });
+    }
+
     @Override
     protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(
             BlockState state,
@@ -52,4 +97,3 @@ public class StationBlock extends Block {
         return java.util.List.of(new net.minecraft.world.item.ItemStack(this));
     }
 }
-
