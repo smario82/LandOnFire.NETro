@@ -32,10 +32,10 @@ public class ModCommands {
 
                                     if (currentlyDisabled) {
                                         data.putBoolean(SPEEDOMETER_TAG, false);
-                                        player.sendSystemMessage(Component.translatable("command.customrails.speedometer.enabled"), false);
+                                        player.sendSystemMessage(Component.translatable("command.netro.speedometer.enabled"), false);
                                     } else {
                                         data.putBoolean(SPEEDOMETER_TAG, true);
-                                        player.sendSystemMessage(Component.translatable("command.customrails.speedometer.disabled"), false);
+                                        player.sendSystemMessage(Component.translatable("command.netro.speedometer.disabled"), false);
                                     }
                                     return 1;
                                 })
@@ -47,20 +47,19 @@ public class ModCommands {
                                 .executes(context -> {
                                     ModConfig.load();
                                     context.getSource().sendSuccess(
-                                            () -> Component.translatable("command.customrails.reload"),
+                                            () -> Component.translatable("command.netro.reload"),
                                             true
                                     );
                                     return 1;
                                 })
                         )
 
-                        // 3. /customrails info (solo Operatori)
+                        // 3. /customrails info (accessibile a TUTTI i giocatori)
                         .then(Commands.literal("info")
-                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 .executes(context -> {
                                     context.getSource().sendSuccess(
                                             () -> Component.translatable(
-                                                    "command.customrails.info",
+                                                    "command.netro.info",
                                                     String.format("%.2f", ModConfig.DATA.copper_speed),
                                                     String.format("%.2f", ModConfig.DATA.emerald_speed),
                                                     String.format("%.2f", ModConfig.DATA.diamond_speed),
@@ -77,7 +76,7 @@ public class ModCommands {
                                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 .then(Commands.argument("materiale", StringArgumentType.word())
                                         .suggests(TIER_SUGGESTIONS)
-                                        .then(Commands.argument("velocita", DoubleArgumentType.doubleArg(0.1, 5.0))
+                                        .then(Commands.argument("velocita", DoubleArgumentType.doubleArg(0.1, 10.0))
                                                 .executes(context -> {
                                                     String tier = StringArgumentType.getString(context, "materiale").toLowerCase();
                                                     double speed = DoubleArgumentType.getDouble(context, "velocita");
@@ -89,7 +88,7 @@ public class ModCommands {
                                                         case "netherite" -> ModConfig.DATA.netherite_speed = speed;
                                                         default -> {
                                                             context.getSource().sendFailure(
-                                                                    Component.translatable("command.customrails.set.invalid")
+                                                                    Component.translatable("command.netro.set.invalid")
                                                             );
                                                             return 0;
                                                         }
@@ -98,7 +97,7 @@ public class ModCommands {
                                                     ModConfig.save();
 
                                                     context.getSource().sendSuccess(
-                                                            () -> Component.translatable("command.customrails.set.success", tier, String.format("%.2f", speed)),
+                                                            () -> Component.translatable("command.netro.set.success", tier, String.format("%.2f", speed)),
                                                             true
                                                     );
                                                     return 1;

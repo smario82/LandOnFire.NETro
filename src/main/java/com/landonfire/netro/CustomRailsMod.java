@@ -3,7 +3,7 @@ package com.landonfire.netro;
 import com.landonfire.netro.block.SuperPoweredRailBlock;
 import com.landonfire.netro.datagen.ModModelProvider;
 import com.landonfire.netro.entity.StoragePassengerMinecart;
-import com.landonfire.netro.item.StorageMinecartItem;
+import com.landonfire.netro.item.StorageMinecartItem_OLD;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -30,13 +30,15 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import com.landonfire.netro.block.WasteBlock;
 import com.landonfire.netro.block.entity.WasteBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.function.Supplier;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import com.landonfire.netro.item.StorageMinecartItem;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod(CustomRailsMod.MOD_ID)
 @EventBusSubscriber(modid = CustomRailsMod.MOD_ID)
@@ -72,7 +74,7 @@ public class CustomRailsMod {
 
     public static final DeferredItem<Item> STORAGE_MINECART_ITEM = ITEMS.registerItem(
             "storage_passenger_minecart",
-            props -> new StorageMinecartItem(props.stacksTo(1))
+            props -> new StorageMinecartItem_OLD(props.stacksTo(1))
     );
 
     private static DeferredBlock<Block> registerRailTier(String name, java.util.function.Supplier<Double> speedSupplier, boolean alwaysPowered) {
@@ -132,6 +134,8 @@ public class CustomRailsMod {
         modEventBus.addListener(this::gatherClientData);
         modEventBus.addListener(this::registerRenderers);
         modEventBus.addListener(this::registerScreens);
+
+        modEventBus.addListener(this::commonSetup);
     }
 
 
@@ -158,6 +162,15 @@ public class CustomRailsMod {
 
     private void registerScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
         event.register(STATION_MENU.get(), com.landonfire.netro.client.StationScreen::new);
+    }
+
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            DispenserBlock.registerBehavior(
+                    STORAGE_MINECART_ITEM.get(),
+                    StorageMinecartItem.DISPENSE_BEHAVIOR
+            );
+        });
     }
 
     @SubscribeEvent

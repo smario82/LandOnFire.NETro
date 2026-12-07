@@ -51,11 +51,11 @@ public class StationMenu extends AbstractContainerMenu {
         DyeColor color = COLORS[colorIndex];
         String colorName = color.getName();
         String itemId = switch (row) {
-            case 0 -> colorName + "_stained_glass";
-            case 1 -> colorName + "_wool";
-            case 2 -> colorName + "_concrete";
-            case 3 -> colorName + "_stained_glass_pane";
-            case 4 -> colorName + "_bed";
+            case 0 -> colorName + "_carpet";
+            case 1 -> colorName + "_wool_slab";
+            case 2 -> colorName + "_wool_stairs";
+            case 3 -> colorName + "_wool";
+            case 4 -> colorName + "_concrete";
             default -> "air";
         };
         Item item = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(itemId));
