@@ -1,25 +1,40 @@
+# LandOnFire.NETro
+a Minecraft mod inspired by jazziiRedMC to facilitate movement via minecarts throughout the entire server
 
-Installation information
-=======
+The idea comes from this video: https://www.youtube.com/watch?v=nSqEuU0z6X0
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+The mod adds 4 types of powered rails to increase minecart speed, as well as 4 self-powered versions of these same rails to help you save some redstone ;)
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+It also includes the "Station" block, which allows for the selection and transmission of items to direct the cart to the correct station (providing 5 levels of routing).
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+Since I don't like the look of a boat with a chest placed on top of a minecart, I’ve also included a minecart with 5 item slots to hold the address.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Finally, to keep everything tidy, I created a trash bin so that items used for the minecart track can be disposed of properly.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+The entire mod was created using AI.
+
+It is possible to change minecart speeds either in-game or via the configuration file. Additionally, each player can choose whether or not to enable the speedometer while in a minecart.
+
+below are the crafting recipes
+
+<img src="crafting_img/Copper_power_rails.png" width="700" />
+
+<img src="crafting_img/Emerald_power_rails.png" width="700" />
+
+<img src="crafting_img/Diamond_power_rails.png" width="700" />
+
+<img src="crafting_img/Netherite_power_rails.png" width="700" />
+
+<img src="crafting_img/Copper_self_power_rails.png" width="700" />
+
+<img src="crafting_img/Emerald_self_power_rails.png" width="700" />
+
+<img src="crafting_img/Diamond_self_power_rails.png" width="700" />
+
+<img src="crafting_img/Netherite_self_power_rails.png" width="700" />
+
+<img src="crafting_img/NETrocart.png" width="700" />
+
+<img src="crafting_img/station.png" width="700" />
+
+<img src="crafting_img/waste_bin.png" width="700" />
